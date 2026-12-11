@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0c"><link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Calak</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>CALK</title>
 <style>
 :root{--w:520px;--bg:#0b0b0c;--card:#17171b;--card2:#202026;--ink:#f1ece4;--dim:#9a948b;--gold:#C9A668;--gold2:#e6c88e;--p:#e0795f;--c:#7ab8a0;--f:#8fa8e0;--e:cubic-bezier(.2,.9,.2,1)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -222,7 +222,7 @@ $('#wk').onclick=e=>{const b=e.target.closest('.d');if(b){sel=b.dataset.d;render
 $('#goal').onclick=()=>{const g=S.macroGoals||{};$('#g1').value=goal()||'';$('#g2').value=g.protein||'';$('#g3').value=g.carbs||'';$('#g4').value=g.fat||'';$('#gp').classList.add('on');$('#sh').classList.add('on')};
 $('#gsave').onclick=()=>{const n=id=>Math.max(0,parseInt($(id).value)||0);S.calorieGoal=n('#g1');S.macroGoals={protein:n('#g2'),carbs:n('#g3'),fat:n('#g4')};set('settings_calories',S);$('#gp').classList.remove('on');$('#sh').classList.remove('on');render();sum()};
 $('#ex').onclick=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(NS))o[k]=localStorage.getItem(k)}
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='calak-backup-'+dk(new Date())+'.json';a.click()};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='calk-backup-'+dk(new Date())+'.json';a.click()};
 // Workout tables: add to the saved list, never replace it. Also re-lists tables whose data is still stored but dropped off the list (old import bug).
 function syncTables(extra){const K='workout_tables_index',T=NS+'workout_table_',arr=v=>Array.isArray(v)?v.filter(t=>t&&t.id):[],old=arr(get(K,[])),ix=[...old],add=t=>{if(!ix.some(x=>x.id===t.id))ix.push({id:t.id,name:t.name||'Table'})};
 try{arr(JSON.parse(extra||'[]')).forEach(add)}catch(e){}
