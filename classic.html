@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Gym Tracker</title>
+<title>Calak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -217,6 +217,12 @@ button{font-family:inherit;}
 .exercise-card{display:flex;flex-direction:column;gap:12px;}
 .exercise-head{display:flex;align-items:center;gap:10px;}
 .exercise-name{flex:1;font-weight:700;font-size:.95rem;}
+.ex-rename{min-width:0;padding:6px 0;background:none;border:0;color:inherit;font-family:inherit;line-height:1.3;text-align:start;overflow-wrap:anywhere;cursor:text;}
+.ex-rename::after{content:'✎';margin-inline-start:6px;font-weight:400;color:var(--text-faint);}
+.ex-name-input{flex:1;min-width:0;width:auto;font-size:16px;font-weight:700;padding:6px 10px;}
+.ex-move{display:flex;gap:4px;flex-shrink:0;}
+.ex-move .btn-icon{font-size:.8rem;}
+.ex-move .btn-icon:disabled{opacity:.25;cursor:default;}
 .check{position:relative;width:28px;height:28px;flex-shrink:0;}
 .check input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;}
 .check-mark{
@@ -224,12 +230,58 @@ button{font-family:inherit;}
   display:flex;align-items:center;justify-content:center;color:transparent;font-weight:900;font-size:.95rem;transition:.15s;
 }
 .check input:checked + .check-mark{background:var(--good);border-color:var(--good);color:#06231a;}
-.exercise-fields{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;}
+.exercise-fields{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;align-items:end;}
+.weight-head{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.weight-head .unit-btn{padding:4px 9px;}
+.exercise-fields .field-col>label,.weight-head{height:26px;line-height:26px;margin-bottom:6px;}
+.exercise-fields .unit-input{gap:0;}
 .unit-input{display:flex;flex-direction:column;gap:6px;}
 .unit-input label{margin-bottom:0;}
 .unit-toggle{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;}
 .unit-btn{flex:1;background:var(--surface-2);border:none;color:var(--text-faint);font-size:.7rem;font-weight:700;padding:5px 0;cursor:pointer;font-family:inherit;}
 .unit-btn.active{background:var(--accent-soft);color:var(--accent);}
+
+/* ---------- Workout page ---------- */
+[hidden]{display:none!important;}
+.page-sub{color:var(--text-muted);font-size:.8rem;}
+.wk-body{display:flex;flex-direction:column;gap:16px;}
+.wk-group{display:flex;flex-direction:column;gap:8px;}
+.wk-group h3{margin:0 4px;}
+.wk-list{display:flex;flex-direction:column;gap:10px;}
+.wk-panel{display:flex;flex-direction:column;gap:8px;}
+.wk-hint{color:var(--text-muted);font-size:.75rem;text-align:center;margin:12px 8px 0;}
+.add-toggle{border-style:dashed;background:none;}
+.add-toggle[aria-expanded="true"]{margin-bottom:8px;}
+.link-btn{background:none;border:0;color:var(--accent);font-weight:700;font-size:.82rem;padding:8px 6px;cursor:pointer;}
+.last-time{font-size:.78rem;color:var(--text-muted);margin-top:-4px;}
+.last-time b{color:var(--text);}
+.last-time .best{color:var(--accent);font-weight:700;margin-inline-start:6px;white-space:nowrap;}
+
+/* ---------- Year view ---------- */
+.year-card{padding:0;}
+.year-toggle{display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px;background:none;border:0;color:inherit;cursor:pointer;text-align:start;}
+.year-count{flex:1;color:var(--text-muted);font-size:.82rem;}
+.year-count b{color:var(--text);font-size:1.15rem;margin-inline-end:2px;}
+.year-week{display:flex;gap:3px;}
+.year-week i{width:11px;height:11px;border-radius:3px;}
+i.missed{background:rgba(169,173,184,.36);}
+i.went{background:var(--good);}
+i.future{background:rgba(255,255,255,.06);}
+i.today{box-shadow:0 0 0 1px var(--accent);}
+.chev{width:18px;height:18px;fill:none;stroke:var(--text-muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;}
+[aria-expanded="true"]>.chev{transform:rotate(180deg);}
+#year-body{padding:0 18px 18px;}
+.year-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;font-size:.85rem;}
+.year-grid{display:grid;grid-template-columns:26px repeat(31,1fr);gap:2px;align-items:center;cursor:pointer;direction:ltr;}
+.year-grid span{font-size:.62rem;line-height:1;color:var(--text-muted);}
+.year-grid i{aspect-ratio:1;border-radius:2px;}
+.year-grid i.sel{box-shadow:0 0 0 1.5px var(--text);}
+.year-day{display:flex;align-items:center;gap:10px;margin:14px 0 10px;}
+.year-day-info{flex:1;text-align:center;}
+.year-day-info b,.year-day-info small{display:block;}
+.year-day-info b{font-size:.88rem;}
+.year-day-info small{color:var(--text-muted);font-size:.76rem;}
+.year-card .btn-icon:disabled{opacity:.25;cursor:default;}
 
 /* ---------- Entry list ---------- */
 .entry-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
@@ -489,41 +541,67 @@ body::before{
     <!-- ================= WORKOUT ================= -->
     <section id="page-workout" class="page">
       <header class="page-head">
-        <p class="eyebrow">Workout</p>
-        <h1>Workout Tables</h1>
+        <h1>Workout</h1>
+        <p class="page-sub" id="wk-sub">Add a table to start</p>
       </header>
 
-      <div class="card">
-        <h3>Tables</h3>
+      <div class="card year-card">
+        <button class="year-toggle" id="year-toggle" type="button" aria-expanded="false" aria-controls="year-body">
+          <span class="year-count"><b id="year-count">0</b> <span id="year-label">gym days this year</span></span>
+          <span class="year-week" id="year-week" aria-hidden="true"></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="year-body" hidden>
+          <div class="year-nav" id="year-nav" hidden>
+            <button class="btn-icon" id="year-prev" type="button" aria-label="Previous year">‹</button>
+            <b id="year-title"></b>
+            <button class="btn-icon" id="year-next" type="button" aria-label="Next year">›</button>
+          </div>
+          <div class="year-grid" id="year-grid" role="img"></div>
+          <div class="year-day">
+            <button class="btn-icon" id="day-prev" type="button" aria-label="Previous day">‹</button>
+            <div class="year-day-info" aria-live="polite"><b id="day-date"></b><small id="day-what"></small></div>
+            <button class="btn-icon" id="day-next" type="button" aria-label="Next day">›</button>
+          </div>
+          <button class="btn btn-sm btn-block" id="day-mark" type="button"></button>
+        </div>
+      </div>
+
+      <div class="wk-group">
+        <div class="row-between">
+          <h3>Tables</h3>
+          <button class="link-btn" id="table-edit" type="button" aria-expanded="false" aria-controls="table-panel">Edit</button>
+        </div>
         <div class="chip-row" id="table-tabs"></div>
-        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
-          <select id="new-table-name-sel" class="input" onchange="wkOnTableSel()">
+        <div class="card wk-panel" id="table-panel" hidden>
+          <select id="new-table-name-sel" class="input" onchange="wkOnTableSel()" aria-label="New table name">
             <option value="">Choose table name...</option>
             <option value="PPL">PPL — Push / Pull / Legs</option>
             <option value="Upper/Lower">Upper / Lower</option>
             <option value="Bro Split">Bro Split</option>
             <option value="Arnold Split">Arnold Split</option>
             <option value="Full Body">Full Body</option>
-            <option value="__custom__">✏️ Custom...</option>
+            <option value="__custom__">Custom name...</option>
           </select>
           <input type="text" id="new-table-name-custom" class="input" placeholder="Enter table name" style="display:none">
           <input type="text" id="new-table-name" style="display:none" tabindex="-1" aria-hidden="true">
           <button id="add-table-btn" style="display:none" type="button" tabindex="-1" aria-hidden="true"></button>
-          <button class="btn btn-primary btn-sm" type="button" onclick="wkAddTable()">+ Add Table</button>
+          <button class="btn btn-primary btn-sm" type="button" onclick="wkAddTable()">+ Add table</button>
+          <button class="btn btn-danger btn-sm" id="delete-table-btn" type="button">Delete table</button>
         </div>
       </div>
 
-      <p class="empty-state" id="workout-empty" hidden>No workout tables yet. Select a name above and add your first table.</p>
+      <p class="empty-state" id="workout-empty" hidden>No workout tables yet. Choose a name above to add your first one.</p>
 
-      <div id="workout-body" hidden style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card">
-          <div class="row-between" style="margin-bottom:10px;">
-            <h3 style="margin:0;">Days</h3>
-            <button class="btn-icon danger" id="delete-table-btn" type="button" title="Delete Table">×</button>
+      <div id="workout-body" class="wk-body" hidden>
+        <div class="wk-group">
+          <div class="row-between">
+            <h3>Days</h3>
+            <button class="link-btn" id="day-edit" type="button" aria-expanded="false" aria-controls="day-panel">Edit</button>
           </div>
           <div class="chip-row" id="day-tabs"></div>
-          <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
-            <select id="new-day-name-sel" class="input" onchange="wkOnDaySel()">
+          <div class="card wk-panel" id="day-panel" hidden>
+            <select id="new-day-name-sel" class="input" onchange="wkOnDaySel()" aria-label="New day name">
               <option value="">Choose day name...</option>
               <option value="Push">Push</option>
               <option value="Pull">Pull</option>
@@ -538,43 +616,44 @@ body::before{
               <option value="Day A">Day A</option>
               <option value="Day B">Day B</option>
               <option value="Day C">Day C</option>
-              <option value="__custom__">✏️ Custom...</option>
+              <option value="__custom__">Custom name...</option>
             </select>
             <input type="text" id="new-day-name-custom" class="input" placeholder="Enter day name" style="display:none">
             <input type="text" id="new-day-name" style="display:none" tabindex="-1" aria-hidden="true">
             <button id="add-day-btn" style="display:none" type="button" tabindex="-1" aria-hidden="true"></button>
-            <button class="btn btn-sm" type="button" onclick="wkAddDay()">+ Add Day</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="wkAddDay()">+ Add day</button>
+            <button class="btn btn-danger btn-sm" id="delete-day-btn" type="button">Delete day</button>
           </div>
         </div>
 
-        <p class="empty-state" id="day-empty" hidden>No days added yet.</p>
+        <p class="empty-state" id="day-empty" hidden>No days yet. Choose a name above to add your first one.</p>
 
-        <div id="exercise-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+        <div id="exercise-list" class="wk-list"></div>
 
-        <div class="card" id="exercise-add-card" hidden>
-          <h3>Add Exercise</h3>
-          <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
-            <select id="ex-cat-sel" class="input" onchange="wkOnExCat()">
+        <div id="exercise-add-card" hidden>
+          <button class="btn btn-block add-toggle" id="ex-panel-toggle" type="button" aria-expanded="false" aria-controls="ex-panel">+ Add exercise</button>
+          <div class="card wk-panel" id="ex-panel" hidden>
+            <select id="ex-cat-sel" class="input" onchange="wkOnExCat()" aria-label="Muscle group">
               <option value="">Choose muscle group...</option>
-              <option value="chest">🫀 Chest</option>
-              <option value="back">🏋️ Back</option>
-              <option value="shoulders">💪 Shoulders</option>
-              <option value="biceps">💪 Biceps</option>
-              <option value="triceps">💪 Triceps</option>
-              <option value="legs">🦵 Legs</option>
-              <option value="core">🧘 Core</option>
-              <option value="cardio">❤️ Cardio</option>
-              <option value="__custom__">✏️ Custom...</option>
+              <option value="chest">Chest</option>
+              <option value="back">Back</option>
+              <option value="shoulders">Shoulders</option>
+              <option value="biceps">Biceps</option>
+              <option value="triceps">Triceps</option>
+              <option value="legs">Legs</option>
+              <option value="core">Core</option>
+              <option value="cardio">Cardio</option>
+              <option value="__custom__">Custom exercise...</option>
             </select>
-            <select id="ex-name-sel" class="input" onchange="wkOnExName()" disabled style="display:none">
+            <select id="ex-name-sel" class="input" onchange="wkOnExName()" disabled style="display:none" aria-label="Exercise">
               <option value="">Choose exercise...</option>
             </select>
             <input type="text" id="new-exercise-name-custom" class="input" placeholder="Enter exercise name" style="display:none">
             <input type="text" id="new-exercise-name" style="display:none" tabindex="-1" aria-hidden="true">
             <button id="add-exercise-btn" style="display:none" type="button" tabindex="-1" aria-hidden="true"></button>
-            <button class="btn btn-primary" type="button" id="ex-add-visible-btn" onclick="wkAddExercise()" disabled>+ Add Exercise</button>
+            <button class="btn btn-primary" type="button" id="ex-add-visible-btn" onclick="wkAddExercise()" disabled>Add</button>
           </div>
-          <p class="muted small" style="margin-top:10px;">✓ checkmarks reset after 24 hours.</p>
+          <p class="wk-hint">Tap the circle when you finish an exercise. It saves your weight and marks today as a gym day. Circles reset after 24 hours.</p>
         </div>
       </div>
     </section>
@@ -582,8 +661,8 @@ body::before{
     <!-- ================= STEPS ================= -->
     <section id="page-steps" class="page">
       <header class="page-head">
-        <p class="eyebrow">Steps</p>
-        <h1>Step Tracker</h1>
+        <h1>Steps</h1>
+        <p class="page-sub">Log today's count and follow your goal</p>
       </header>
 
       <div class="card track-card">
@@ -1016,6 +1095,220 @@ let workoutTables=[];
 let activeTable=null;
 let activeDayId=null;
 
+/* ===================== Workout log (one record per gym day) =====================
+   workout_log_YYYY-MM-DD -> {sets:{<exerciseId>:{name,weight,unit,reps,sets,day}}, gym?:true|false}
+   `gym` is only present when the user marked the day by hand; it wins over `sets`. */
+const WK_LOG='workout_log_';
+const WK_LOG_SEEDED='workout_log_seeded';
+let wkLog={};
+
+function wentToGym(dateKey){
+  const r=wkLog[dateKey];
+  if(!r) return false;
+  return typeof r.gym==='boolean' ? r.gym : Object.keys(r.sets||{}).length>0;
+}
+function saveLogDay(dateKey){
+  const r=wkLog[dateKey];
+  if(r && (typeof r.gym==='boolean' || Object.keys(r.sets||{}).length)) return storageSet(WK_LOG+dateKey,r);
+  delete wkLog[dateKey];
+  return storageDelete(WK_LOG+dateKey);
+}
+function putInLog(dateKey,ex,dayName){
+  const r=wkLog[dateKey]||(wkLog[dateKey]={});
+  if(!r.sets) r.sets={};
+  r.sets[ex.id]={name:ex.name,weight:ex.weight??'',unit:ex.unit||'kg',reps:ex.reps??'',sets:ex.sets??'',day:dayName||''};
+}
+async function loadWorkoutLog(){
+  wkLog={};
+  for(const key of await storageListKeys(WK_LOG)){
+    const date=key.slice(WK_LOG.length);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    const r=await storageGet(key,null);
+    if(r && typeof r==='object') wkLog[date]=r;
+  }
+  // First run only: old checkmarks still carry the time they were ticked, so recover those days.
+  if(await storageGet(WK_LOG_SEEDED,false)) return;
+  const dates=new Set();
+  for(const key of await storageListKeys('workout_table_')){
+    const table=await storageGet(key,null);
+    ((table&&table.days)||[]).forEach(day=>(day.exercises||[]).forEach(ex=>{
+      if(!ex.doneAt) return;
+      const date=todayKey(new Date(ex.doneAt));
+      putInLog(date,ex,day.name);
+      dates.add(date);
+    }));
+  }
+  for(const date of dates) await saveLogDay(date);
+  await storageSet(WK_LOG_SEEDED,true);
+}
+// Keeps today's record in step with an exercise ticked today. Earlier days are never rewritten.
+async function syncExerciseLog(ex){
+  const today=todayKey();
+  if(!ex.doneAt || todayKey(new Date(ex.doneAt))!==today) return;
+  putInLog(today,ex,(findActiveDay()||{}).name);
+  await saveLogDay(today);
+  renderYear();
+}
+async function logExerciseTick(ex,wasDoneAt){
+  const today=todayKey(), r=wkLog[today];
+  if(ex.doneAt){
+    if(r && r.gym===false) delete r.gym;
+    return syncExerciseLog(ex);
+  }
+  if(wasDoneAt && todayKey(new Date(wasDoneAt))===today && r && r.sets){
+    delete r.sets[ex.id];
+    await saveLogDay(today);
+    renderYear();
+  }
+}
+
+const inKg=e=>numOr0(e.weight)*(e.unit==='lbs'?0.45359237:1);
+const normName=s=>String(s||'').trim().toLowerCase();
+// Matched by name, so renaming a slot to a different exercise does not show the old one's numbers.
+function exerciseHistory(name){
+  const want=normName(name), today=todayKey();
+  let last=null, best=null;
+  Object.keys(wkLog).filter(d=>d<today).sort().forEach(date=>{
+    Object.values(wkLog[date].sets||{}).forEach(e=>{
+      if(normName(e.name)!==want || (!numOr0(e.weight) && !e.reps)) return;
+      last={...e,date};
+      if(numOr0(e.weight) && (!best || inKg(e)>inKg(best))) best=e;
+    });
+  });
+  return {last,best};
+}
+function lastTimeHtml(ex){
+  const {last,best}=exerciseHistory(ex.name);
+  if(!last) return '';
+  const w=e=>`${numOr0(e.weight)} ${e.unit==='lbs'?'lbs':'kg'}`;
+  const parts=[];
+  if(numOr0(last.weight)) parts.push(w(last));
+  if(last.reps) parts.push(`${escapeHtml(last.reps)} reps`);
+  const showBest=best && inKg(best)>inKg(last)+0.01;
+  return `<p class="last-time">Last time <b>${parts.join(' × ')}</b> · ${formatDateLong(last.date)}${showBest?` <span class="best">Best ${w(best)}</span>`:''}</p>`;
+}
+
+/* ---------- Year view ---------- */
+let yearShown=new Date().getFullYear();
+let daySelected=todayKey();
+
+function shiftDay(dateKey,by){
+  const [y,m,d]=dateKey.split('-').map(Number);
+  return todayKey(new Date(y,m-1,d+by));
+}
+function firstLogYear(){
+  return Object.keys(wkLog).reduce((min,d)=>Math.min(min,Number(d.slice(0,4))),new Date().getFullYear());
+}
+function gymDaysIn(year){
+  return Object.keys(wkLog).filter(d=>d.startsWith(year+'-') && wentToGym(d)).length;
+}
+function dayClass(dateKey,today){
+  return (dateKey>today?'future':wentToGym(dateKey)?'went':'missed')+(dateKey===today?' today':'');
+}
+function renderYear(){
+  const now=new Date(), today=todayKey(now), thisYear=now.getFullYear();
+  const count=gymDaysIn(thisYear);
+  document.getElementById('year-count').textContent=count;
+  document.getElementById('year-label').textContent=`gym day${count===1?'':'s'} in ${thisYear}`;
+
+  // This week, Saturday to Friday, like the Home page.
+  const start=shiftDay(today,-((now.getDay()+1)%7));
+  document.getElementById('year-week').innerHTML=Array.from({length:7},(_,i)=>`<i class="${dayClass(shiftDay(start,i),today)}"></i>`).join('');
+
+  if(document.getElementById('year-body').hidden) return;
+  const min=firstLogYear();
+  document.getElementById('year-nav').hidden=min===thisYear && yearShown===thisYear;
+  document.getElementById('year-title').textContent=`${yearShown} · ${gymDaysIn(yearShown)} days`;
+  document.getElementById('year-prev').disabled=yearShown<=min;
+  document.getElementById('year-next').disabled=yearShown>=thisYear;
+
+  const grid=document.getElementById('year-grid');
+  grid.setAttribute('aria-label',`${gymDaysIn(yearShown)} gym days in ${yearShown}`);
+  grid.innerHTML=MONTHS_AR.map((name,m)=>{
+    const len=new Date(yearShown,m+1,0).getDate();
+    let row=`<span>${name}</span>`;
+    for(let d=1;d<=31;d++){
+      const key=`${yearShown}-${pad2(m+1)}-${pad2(d)}`;
+      row+=d>len?'<i></i>':`<i data-d="${key}" class="${dayClass(key,today)}${key===daySelected?' sel':''}"></i>`;
+    }
+    return row;
+  }).join('');
+
+  const r=wkLog[daySelected], went=wentToGym(daySelected), sets=Object.values((r&&r.sets)||{});
+  const names=[...new Set(sets.map(e=>e.day).filter(Boolean))].join(' + ');
+  document.getElementById('day-date').textContent=formatDateLong(daySelected)+(daySelected===today?' · Today':'');
+  document.getElementById('day-what').textContent=!went?'No workout':
+    sets.length?`${names?names+' · ':''}${sets.length} exercise${sets.length===1?'':'s'}`:'Gym day';
+  document.getElementById('day-mark').textContent=went?'Not a gym day':'Mark as gym day';
+  document.getElementById('day-next').disabled=daySelected>=today;
+}
+function selectDay(dateKey){
+  if(dateKey>todayKey()) return;
+  daySelected=dateKey;
+  yearShown=Number(dateKey.slice(0,4));
+  renderYear();
+}
+async function toggleGymDay(){
+  const date=daySelected, want=!wentToGym(date);
+  const r=wkLog[date]||(wkLog[date]={});
+  // Store a manual mark only when it differs from what the exercises already say.
+  if(want===Object.keys(r.sets||{}).length>0) delete r.gym; else r.gym=want;
+  await saveLogDay(date);
+  renderYear();
+}
+function initYear(){
+  const on=(id,fn)=>document.getElementById(id).addEventListener('click',fn);
+  on('year-toggle',e=>{
+    const body=document.getElementById('year-body');
+    body.hidden=!body.hidden;
+    e.currentTarget.setAttribute('aria-expanded',String(!body.hidden));
+    if(!body.hidden) selectDay(todayKey());
+  });
+  on('year-grid',e=>{
+    const cell=e.target.closest('[data-d]');
+    if(cell) selectDay(cell.dataset.d);
+  });
+  on('day-prev',()=>selectDay(shiftDay(daySelected,-1)));
+  on('day-next',()=>selectDay(shiftDay(daySelected,1)));
+  on('year-prev',()=>{yearShown--;renderYear();});
+  on('year-next',()=>{yearShown++;renderYear();});
+  on('day-mark',toggleGymDay);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) renderYear();});
+  renderYear();
+}
+
+/* ---------- Edit panels ---------- */
+function setPanel(btnId,panelId,open){
+  const btn=document.getElementById(btnId);
+  document.getElementById(panelId).hidden=!open;
+  btn.setAttribute('aria-expanded',String(open));
+  if(btn.classList.contains('link-btn')) btn.textContent=open?'Done':'Edit';
+}
+function initPanels(){
+  [['table-edit','table-panel'],['day-edit','day-panel'],['ex-panel-toggle','ex-panel']].forEach(([b,p])=>{
+    document.getElementById(b).addEventListener('click',()=>setPanel(b,p,document.getElementById(p).hidden));
+  });
+}
+function renderWorkoutSub(){
+  const day=findActiveDay(), list=(day&&day.exercises)||[];
+  document.getElementById('wk-sub').textContent=
+    !activeTable?'Add a table to start':
+    !day?activeTable.name:
+    !list.length?day.name:
+    `${day.name} · ${list.filter(e=>e.doneAt).length} of ${list.length} done`;
+}
+async function deleteWorkoutDay(){
+  const day=findActiveDay();
+  if(!day) return;
+  if(!confirm(`Delete day "${day.name}" and its exercises?`)) return;
+  activeTable.days=activeTable.days.filter(d=>d.id!==day.id);
+  activeDayId=activeTable.days.length?activeTable.days[0].id:null;
+  activeTable.activeDayId=activeDayId;
+  await saveActiveTable();
+  renderDayTabs();
+  showToast('Day deleted');
+}
+
 function resetExpiredCheckmarks(table){
   let changed=false;
   (table.days||[]).forEach(day=>{
@@ -1043,9 +1336,12 @@ function updateWorkoutVisibility(){
   const has=workoutTables.length>0;
   document.getElementById('workout-empty').hidden=has;
   document.getElementById('workout-body').hidden=!has;
+  document.getElementById('delete-table-btn').hidden=!has;
+  setPanel('table-edit','table-panel',!has);
 }
 
 async function initWorkout(){
+  await loadWorkoutLog();
   workoutTables=await storageGet(WORKOUT_INDEX_KEY, []);
   const activeId=await storageGet(WORKOUT_ACTIVE_KEY, null);
 
@@ -1067,6 +1363,9 @@ async function initWorkout(){
 
   document.getElementById('add-table-btn').addEventListener('click', addWorkoutTable);
   document.getElementById('delete-table-btn').addEventListener('click', deleteWorkoutTable);
+  document.getElementById('delete-day-btn').addEventListener('click', deleteWorkoutDay);
+  initPanels();
+  initYear();
   document.getElementById('add-day-btn').addEventListener('click', addWorkoutDay);
   document.getElementById('add-exercise-btn').addEventListener('click', addWorkoutExercise);
 
@@ -1149,7 +1448,12 @@ function renderDayTabs(){
   const dayEmpty=document.getElementById('day-empty');
   const addCard=document.getElementById('exercise-add-card');
   const exList=document.getElementById('exercise-list');
-  if(!activeTable || !activeTable.days || !activeTable.days.length){
+  const hasDays=!!(activeTable && activeTable.days && activeTable.days.length);
+  if(activeTable) document.getElementById('delete-table-btn').textContent=`Delete table "${activeTable.name}"`;
+  document.getElementById('delete-day-btn').hidden=!hasDays;
+  setPanel('day-edit','day-panel',!hasDays);
+  if(!hasDays){
+    renderWorkoutSub();
     tabs.innerHTML='';
     dayEmpty.hidden=false;
     addCard.hidden=true;
@@ -1162,6 +1466,9 @@ function renderDayTabs(){
     `<button type="button" class="chip ${d.id===activeDayId?'active':''}" data-id="${d.id}">${escapeHtml(d.name)}</button>`
   ).join('');
   tabs.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>switchDay(chip.dataset.id)));
+  const day=findActiveDay();
+  document.getElementById('delete-day-btn').textContent=`Delete day "${day?day.name:''}"`;
+  setPanel('ex-panel-toggle','ex-panel',!(day && day.exercises && day.exercises.length));
   renderExerciseList();
 }
 
@@ -1192,13 +1499,14 @@ async function addWorkoutDay(){
 function renderExerciseList(){
   const wrap=document.getElementById('exercise-list');
   const day=findActiveDay();
+  renderWorkoutSub();
   if(!day){wrap.innerHTML='';return;}
   const exercises=day.exercises||[];
   if(!exercises.length){
     wrap.innerHTML='<p class="empty-state">No exercises yet. Add your first one below.</p>';
     return;
   }
-  wrap.innerHTML=exercises.map(ex=>{
+  wrap.innerHTML=exercises.map((ex,i)=>{
     const checked=!!ex.doneAt;
     return `<div class="card exercise-card">
       <div class="exercise-head">
@@ -1206,21 +1514,27 @@ function renderExerciseList(){
           <input type="checkbox" class="done-check" data-id="${ex.id}" ${checked?'checked':''}>
           <span class="check-mark">✓</span>
         </label>
-        <span class="exercise-name">${escapeHtml(ex.name)}</span>
+        <button class="exercise-name ex-rename" type="button" data-id="${ex.id}" title="Tap to rename">${escapeHtml(ex.name)}</button>
+        <span class="ex-move">
+          <button class="btn-icon move-exercise" type="button" data-id="${ex.id}" data-dir="-1" aria-label="Move up" ${i===0?'disabled':''}>▲</button>
+          <button class="btn-icon move-exercise" type="button" data-id="${ex.id}" data-dir="1" aria-label="Move down" ${i===exercises.length-1?'disabled':''}>▼</button>
+        </span>
         <button class="btn-icon danger del-exercise" type="button" data-id="${ex.id}" title="حذف">×</button>
       </div>
+      ${lastTimeHtml(ex)}
       <div class="exercise-fields">
         <div class="field-col unit-input">
-          <label>Weight</label>
-          <input type="number" class="input mono weight-input" data-id="${ex.id}" inputmode="decimal" min="0" step="any" value="${escapeHtml(String(ex.weight??''))}" placeholder="0">
+          <div class="weight-head"><label>Weight</label>
           <div class="unit-toggle">
             <button type="button" class="unit-btn ${ex.unit!=='lbs'?'active':''}" data-id="${ex.id}" data-unit="kg">kg</button>
             <button type="button" class="unit-btn ${ex.unit==='lbs'?'active':''}" data-id="${ex.id}" data-unit="lbs">lbs</button>
           </div>
+          </div>
+          <input type="number" class="input mono weight-input" data-id="${ex.id}" inputmode="decimal" min="0" step="any" value="${escapeHtml(String(ex.weight??''))}" placeholder="0">
         </div>
         <div class="field-col">
           <label>Reps</label>
-          <input type="number" class="input mono reps-input" data-id="${ex.id}" inputmode="numeric" min="0" value="${escapeHtml(String(ex.reps??''))}" placeholder="0">
+          <input type="text" class="input mono reps-input" data-id="${ex.id}" inputmode="numeric" maxlength="12" value="${escapeHtml(String(ex.reps??''))}" placeholder="0">
         </div>
         <div class="field-col">
           <label>Sets</label>
@@ -1232,6 +1546,8 @@ function renderExerciseList(){
 
   wrap.querySelectorAll('.done-check').forEach(cb=>cb.addEventListener('change',onExerciseDoneToggle));
   wrap.querySelectorAll('.del-exercise').forEach(btn=>btn.addEventListener('click',onDeleteExercise));
+  wrap.querySelectorAll('.ex-rename').forEach(btn=>btn.addEventListener('click',onRenameExercise));
+  wrap.querySelectorAll('.move-exercise').forEach(btn=>btn.addEventListener('click',onMoveExercise));
   wrap.querySelectorAll('.weight-input,.reps-input,.sets-input').forEach(inp=>inp.addEventListener('change',onExerciseFieldChange));
   wrap.querySelectorAll('.unit-btn').forEach(btn=>btn.addEventListener('click',onUnitToggle));
 }
@@ -1239,8 +1555,11 @@ function renderExerciseList(){
 async function onExerciseDoneToggle(e){
   const ex=findExercise(e.target.dataset.id);
   if(!ex) return;
+  const wasDoneAt=ex.doneAt;
   ex.doneAt=e.target.checked?Date.now():null;
+  renderWorkoutSub();
   await saveActiveTable();
+  await logExerciseTick(ex,wasDoneAt);
 }
 async function onExerciseFieldChange(e){
   const ex=findExercise(e.target.dataset.id);
@@ -1249,13 +1568,67 @@ async function onExerciseFieldChange(e){
   else if(e.target.classList.contains('reps-input')) ex.reps=e.target.value;
   else if(e.target.classList.contains('sets-input')) ex.sets=e.target.value;
   await saveActiveTable();
+  await syncExerciseLog(ex);
 }
 async function onUnitToggle(e){
   const ex=findExercise(e.target.dataset.id);
   if(!ex) return;
   ex.unit=e.target.dataset.unit;
   await saveActiveTable();
+  await syncExerciseLog(ex);
   renderExerciseList();
+}
+// Swaps the name for a text box in place. Only the name changes: weight, reps, sets and the checkbox stay as they are.
+function onRenameExercise(e){
+  const btn=e.currentTarget;
+  const ex=findExercise(btn.dataset.id);
+  if(!ex) return;
+  const inp=document.createElement('input');
+  inp.type='text';inp.className='input ex-name-input';inp.value=ex.name;inp.maxLength=80;
+  inp.setAttribute('aria-label','Exercise name');
+  let done=false;
+  const finish=save=>{
+    if(done) return;
+    done=true;
+    document.removeEventListener('pointerdown',outside,true);
+    const name=inp.value.trim();
+    if(save && name && name!==ex.name){
+      ex.name=name;
+      saveActiveTable();
+      syncExerciseLog(ex);
+      const card=inp.closest('.exercise-card'), old=card && card.querySelector('.last-time');
+      if(old) old.remove();
+      if(card) card.querySelector('.exercise-head').insertAdjacentHTML('afterend',lastTimeHtml(ex));
+    }
+    btn.textContent=ex.name;
+    inp.replaceWith(btn);
+  };
+  // iOS Safari keeps the box focused when a button is tapped, so save on any tap outside it.
+  const outside=ev=>{if(ev.target!==inp) finish(true);};
+  document.addEventListener('pointerdown',outside,true);
+  inp.addEventListener('blur',()=>finish(true));
+  inp.addEventListener('keydown',ev=>{
+    if(ev.key==='Enter' && !ev.isComposing){ev.preventDefault();finish(true);}
+    else if(ev.key==='Escape') finish(false);
+  });
+  btn.replaceWith(inp);
+  inp.focus();
+  inp.select();
+}
+async function onMoveExercise(e){
+  const day=findActiveDay();
+  if(!day) return;
+  const {id,dir}=e.currentTarget.dataset;
+  const list=day.exercises||[];
+  const from=list.findIndex(ex=>ex.id===id), to=from+Number(dir);
+  if(from<0 || to<0 || to>=list.length) return;
+  const top=e.currentTarget.getBoundingClientRect().top;
+  [list[from],list[to]]=[list[to],list[from]];
+  await saveActiveTable();
+  renderExerciseList();
+  // Keep the moved card under the finger so it can be tapped again.
+  const moved=document.querySelector(`.move-exercise[data-id="${id}"][data-dir="${dir}"]`);
+  if(moved) window.scrollBy(0,moved.getBoundingClientRect().top-top);
 }
 async function onDeleteExercise(e){
   const day=findActiveDay();
@@ -1844,7 +2217,11 @@ async function wkAddExercise(){
 (function(){if(!/[?&]embed=/.test(location.search))return;const pg=location.search.match(/embed=(\w+)/)[1];
 document.documentElement.dir='ltr';document.documentElement.lang='en';
 const s=document.createElement('style');s.textContent=`html,body{background:#0b0b0c!important;color-scheme:normal}html{background:radial-gradient(120% 50% at 50% -8%,#34291a 0,#0b0b0c 62%) fixed!important}*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}body::before{display:none!important}.bottom-nav,.sidebar,a[href="index.html"]{display:none!important}
-:root{--surface:#17171b;--surface-2:#202026;--surface-3:#2a2a31;--border:#ffffff12;--border-soft:#ffffff0c;--accent:#C9A668;--accent-2:#e6c88e;--radius-m:26px}
+:root{--surface:#17171b;--surface-2:#202026;--surface-3:#2a2a31;--border:#ffffff12;--border-soft:#ffffff0c;--accent:#C9A668;--accent-2:#e6c88e;--radius-m:26px;--radius-s:16px;--text:#f1ece4;--text-muted:#9a948b;--text-faint:#9a948b;--font-display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:var(--font-display)}
+body{font-weight:500;line-height:1.4}*{-webkit-tap-highlight-color:transparent}h1{font-size:22px;font-weight:800}h3{font-size:15px}.page-head{padding-top:0}.page-sub{font-size:12px}.main,.page.active{gap:14px!important}
+.btn{border-radius:18px;border-color:var(--border)}.btn-primary{background:linear-gradient(145deg,#e6c88e,#C9A668);border:0;color:#1c1408;font-weight:800}.btn-danger{background:none;border-color:#f8717133}.btn:disabled{opacity:.4}
+.input{font-size:16px}.chip{background:#17171b;padding:9px 15px}.chip.active{background:linear-gradient(145deg,#e6c88e,#C9A668);border-color:transparent;color:#1c1408}
+.track{height:9px;border:0;background:#ffffff12}.track::before{display:none}.track-fill{left:0;right:auto;background:linear-gradient(90deg,#C9A668,#e6c88e)}.track-head .mono{font-size:22px;font-weight:800}
 .card{backdrop-filter:none!important;background:#17171b!important;border-radius:26px!important}.main{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 130px!important;margin:0 auto!important;max-width:none!important}`;
 document.head.appendChild(s);addEventListener('load',()=>showPage(pg));
 let x=0,y=0,ig=0,o={capture:true,passive:true};const hs=el=>{for(;el&&el!==document.body;el=el.parentElement){const v=getComputedStyle(el).overflowX;if((v=='auto'||v=='scroll')&&el.scrollWidth>el.clientWidth+2)return true}return false};
